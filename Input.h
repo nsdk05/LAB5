@@ -1,56 +1,94 @@
-#include "File.h"
+/**
+ * @file Input.h
+ * @brief Объявления функций ввода с проверкой лабораторной работы №3.
+ *
+ * Содержит функции чтения строк, целых и вещественных чисел, цифр
+ * и массивов с клавиатуры с повторным запросом при некорректном вводе.
+ */
 
-#include <fstream>
-#include <iostream>
-#include <iterator>
+#ifndef LAB3_INPUT_H_
+#define LAB3_INPUT_H_
+
 #include <string>
 
-namespace lab5 {
+/**
+ * @brief Функции ввода с клавиатуры с проверкой корректности.
+ */
+namespace input {
 
-File::File() : name_("Name"), type_(false) {}
+/**
+ * @name Ввод с проверкой
+ * @{
+ */
 
-File::File(std::string name, bool type)
-	: name_(name), type_(type) {}
+/**
+ * @brief Выводит приглашение и считывает строку целиком.
+ *
+ * @param message Приглашение к вводу.
+ * @return Введённая строка.
+ * @note Если поток ввода закрыт, завершает программу.
+ */
+std::string ReadLine(const std::string& message);
 
-void File::set_name(std::string name) {
-	name_ = name;
-}
+/**
+ * @brief Запрашивает целое число, пока ввод не будет корректным.
+ *
+ * @param message Приглашение к вводу.
+ * @return Введённое число.
+ */
+int ReadInt(const std::string& message);
 
-void File::set_type(bool type) {
-	type_ = type;
-}
+/**
+ * @brief Запрашивает вещественное число, пока ввод не будет корректным.
+ *
+ * @param message Приглашение к вводу.
+ * @return Введённое число.
+ */
+double ReadDouble(const std::string& message);
 
-std::string File::ReadFile() const {
-	std::ifstream input(
-		name_, type_ ? std::ios::in | std::ios::binary : std::ios::in);
-	if (!input) {
-		std::cout << "Ошибка: не удалось открыть файл.";
-		return "";
-	}
-	std::string data(
-		(std::istreambuf_iterator<char>(input)),
-		std::istreambuf_iterator<char>()
-	);
-	input.close();
-	return data;
-}
+/**
+ * @brief Запрашивает один символ-цифру от '0' до '9'.
+ *
+ * @param message Приглашение к вводу.
+ * @return Введённый символ.
+ */
+char ReadCharToNum(const std::string& message);
 
-void File::WriteFile(const std::string& data) {
-	std::ofstream output(
-		name_, type_ ? std::ios::out | std::ios::binary : std::ios::out);
-	if (!output) {
-		std::cout << "Ошибка: не удалось открыть файл.";
-		return;
-	}
-	output.write(data.data(), static_cast<std::streamsize>(data.size()));
-	output.close();
-	if (!output) {
-		std::cout << "Ошибка: не удалось записать в файл.";
-	}
-}
+/**
+ * @brief Запрашивает целое число из отрезка [min_value, max_value].
+ *
+ * @param message Приглашение к вводу.
+ * @param min_value Нижняя граница.
+ * @param max_value Верхняя граница.
+ * @return Введённое число.
+ */
+int ReadIntInRange(const std::string& message, int min_value, int max_value);
 
-void File::PrintFileData() const {
-	std::string data = ReadFile();
-	std::cout << "Содержимое файла " << name_ << " : " << data << "\n";
-}
-}  // namespace lab5
+/**
+ * @brief Заполняет массив значениями с клавиатуры.
+ *
+ * Каждый элемент запрашивается с проверкой через ReadInt.
+ *
+ * @param arr Заполняемый массив.
+ * @param size Количество элементов.
+ * @param name Название массива, показывается в приглашении.
+ * @pre В массиве arr не меньше size элементов.
+ */
+void ReadArr(int* arr, int size, const std::string& name);
+
+/**
+ * @brief Запрашивает значение переменной типа bool.
+ * @param message Приглашение к вводу.
+ * @return Введенное занчение.
+ */
+bool ReadBool(const std::string& message);
+
+/**
+ * @brief Выводит заголовок задания.
+ * @param title Строка заголовка.
+ */
+void PrintTitle(const std::string& title);
+/** @} */
+}  // namespace input
+
+#endif  // LAB3_INPUT_H_
