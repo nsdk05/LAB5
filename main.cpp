@@ -50,7 +50,7 @@ int Lab5::RandomNumber() {
 }
 
 void Lab5::FillBinaryFile(lab5::File& file, int count) {
-	std::string data;
+	std::string data = "";
 	for (int i = 0; i < count; ++i) {
 		const int value = RandomNumber();
 		data.append(reinterpret_cast<const char*>(&value), sizeof(value));
@@ -131,10 +131,10 @@ void Lab5::Task1() {
 	FillBinaryFile(source, count);
 
 	const std::string data = source.ReadFile();
-	std::string result;
+	std::string result = "";
 	for (std::size_t offset = 0; offset + sizeof(int) <= data.size();
 		offset += sizeof(int)) {
-		int value;
+		int value = 0;
 		std::memcpy(&value, data.data() + offset, sizeof(value));
 		if (value % m == 0 && value % n != 0) {
 			result.append(data, offset, sizeof(value));
@@ -205,13 +205,15 @@ void Lab5::Task4() {
 	FillTextFile(source, count, 1);
 
 	std::istringstream data(source.ReadFile());
-	int value;
+	int value = 0;
 	if (!(data >> value)) {
 		std::cerr << "В файле нет чисел.\n";
 		return;
 	}
-	int minimum = value;
-	int maximum = value;
+	int minimum = 0;
+	minimum = value;
+	int maximum = 0;
+	maximum = value;
 	while (data >> value) {
 		minimum = std::min(minimum, value);
 		maximum = std::max(maximum, value);
@@ -227,12 +229,12 @@ void Lab5::Task5() {
 	FillTextFile(source, count, 5);
 
 	std::istringstream data(source.ReadFile());
-	int minimum;
+	int minimum = 0;
 	if (!(data >> minimum)) {
 		std::cerr << "В файле нет чисел.\n";
 		return;
 	}
-	int value;
+	int value = 0;
 	while (data >> value) {
 		minimum = std::min(minimum, value);
 	}
@@ -258,8 +260,8 @@ void Lab5::Task6() {
 		return;
 	}
 
-	std::string line;
-	std::string result;
+	std::string line = "";
+	std::string result = "";
 	std::size_t matched = 0;
 	while (std::getline(data, line)) {
 		if (line.compare(0, symbol.size(), symbol) == 0) {
