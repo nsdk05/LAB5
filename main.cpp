@@ -82,9 +82,9 @@ void Lab5::FillTextFile(lab5::File& file, int count, int numbers_per_line) {
 	file.WriteFile(data.str());
 }
 
-int Lab5::ReadDivisor(const std::string& prompt) {
+int Lab5::ReadDivisor(const std::string& message) {
 	while (true) {
-		const int divisor = input::ReadInt(prompt);
+		const int divisor = input::ReadInt(message);
 		if (divisor != 0) {
 			return divisor;
 		}
